@@ -6,3 +6,4 @@ web/build/
 web/.react-router/
 .playwright-mcp/
 *.mp4
+web/.agents/
