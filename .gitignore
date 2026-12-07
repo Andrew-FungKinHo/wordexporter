@@ -7,3 +7,4 @@ web/.react-router/
 .playwright-mcp/
 *.mp4
 web/.agents/
+docs/INTERVIEW_PREP.md
