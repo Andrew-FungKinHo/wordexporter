@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #3559ff;
+  --color-brand-50: #eef1ff;
+  --color-brand-600: #2343e6;
+}
+
+html, body { @apply bg-slate-50 text-slate-900 antialiased; }
+
+/* Tiptap content: mirror the Word output so the editor is an honest preview */
+.tiptap { @apply outline-none text-[13px] leading-relaxed text-slate-800; }
+.tiptap p { @apply my-1; }
+.tiptap ul { @apply list-disc pl-5 my-1; }
+.tiptap ol { @apply list-decimal pl-5 my-1; }
+.tiptap li > p { @apply my-0.5; }
+.tiptap h2, .tiptap h3 { @apply font-semibold text-slate-900 mt-2; }
+.tiptap mark { @apply bg-yellow-200 rounded-sm px-0.5; }
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder); @apply text-slate-400 float-left h-0 pointer-events-none;
+}
+
+/* docx-preview: drop its grey backdrop, we provide our own */
+.docx-host .docx-wrapper { background: transparent !important; padding: 0 !important; }
+.docx-host .docx-wrapper > section.docx { box-shadow: 0 1px 3px rgb(15 23 42 / 0.12), 0 8px 24px rgb(15 23 42 / 0.08); margin-bottom: 24px !important; }
